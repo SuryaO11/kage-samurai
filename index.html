@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAGE — Samurai Armory &amp; Loadout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body data-category="all">
+  <!-- Background 3D atmospheric scene -->
+  <div class="scene" aria-hidden="true">
+    <div class="layer sky"></div>
+    <div class="moon" data-depth="-14"></div>
+
+    <!-- Distant mountain & Torii silhouette -->
+    <svg class="layer layer--gate" data-depth="-22" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+      <path d="M0 900 L0 640 Q240 555 480 620 T960 570 T1440 615 L1440 900 Z" fill="#110d0b" opacity="0.82" />
+      <g fill="#0b0807">
+        <path d="M900 410 Q1050 432 1200 410 L1210 430 Q1050 452 890 430 Z" />
+        <rect x="930" y="458" width="240" height="16" />
+        <rect x="964" y="432" width="20" height="260" />
+        <rect x="1116" y="432" width="20" height="260" />
+        <rect x="1042" y="432" width="16" height="32" />
+      </g>
+    </svg>
+
+    <!-- Maple foliage -->
+    <svg class="layer layer--maple" data-depth="26" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice">
+      <g fill="#1c0d0b" opacity="0.72">
+        <path d="M-20 0 Q140 60 260 170 Q190 160 120 205 Q80 140 -20 120 Z" />
+        <path d="M1460 0 Q1290 85 1170 210 Q1255 190 1335 235 Q1385 160 1460 135 Z" />
+      </g>
+      <g fill="#c8552b" opacity="0.25">
+        <circle cx="215" cy="155" r="7" />
+        <circle cx="270" cy="215" r="5" />
+        <circle cx="1220" cy="185" r="6" />
+        <circle cx="1165" cy="245" r="4.5" />
+      </g>
+    </svg>
+
+    <div class="wordmark" data-depth="-16">KAGE</div>
+    <div class="layer scrim"></div>
+    <div class="layer vignette"></div>
+  </div>
+
+  <!-- Cursor lantern glow (desktop pointer only) -->
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Interactive rain canvas -->
+  <canvas id="rain-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Top Navigation (zero overlap at any screen width) -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="#top" class="brand">
+        <span class="brand__mark" aria-hidden="true">影</span>
+        <span>KAGE ARMORY</span>
+      </a>
+
+      <nav class="topbar__nav" aria-label="Armory categories">
+        <button type="button" class="nav-pill" data-filter="all" aria-pressed="true">All Gear</button>
+        <button type="button" class="nav-pill" data-filter="blades" aria-pressed="false">Blades</button>
+        <button type="button" class="nav-pill" data-filter="armor" aria-pressed="false">Armor</button>
+        <button type="button" class="nav-pill" data-filter="signals" aria-pressed="false">Signals</button>
+      </nav>
+
+      <button id="cart-toggle" type="button" class="cart-btn" aria-label="Open Warrior Loadout Cart" aria-expanded="false">
+        <span class="cart-btn__label">Loadout</span>
+        <span id="cart-badge" class="cart-btn__badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Flow -->
+  <main id="top" class="main-wrap">
+    <!-- 3D Hero Showcase -->
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow">Feudal Japanese Arsenal · Edo &amp; Sengoku Craft</p>
+        <h1 class="hero__title">Forge Your Warrior Loadout</h1>
+        <p class="hero__lead">
+          Inspect differential-hardened blades, silk-laced armor, and battlefield command gear.
+          Move your cursor to examine each piece in 3D and assemble your samurai kit.
+        </p>
+        <div class="hero__actions">
+          <a href="#armory" class="btn btn--crimson magnetic">Browse Armory</a>
+          <button id="hero-open-cart" type="button" class="btn btn--ghost magnetic">View Loadout Cart</button>
+        </div>
+      </div>
+
+      <!-- Featured 3D Interactive Spotlight Card -->
+      <div class="hero__showcase" id="hero-card" data-tilt="14">
+        <div class="hero__card-glare"></div>
+        <span class="hero__card-tag">Featured Forge · 01</span>
+        <img src="images/katana.svg" alt="Hand-forged Katana blade" class="hero__card-img" />
+        <div class="hero__card-meta">
+          <div>
+            <h2>Uchigatana · Tamahagane</h2>
+            <p>32,768 folded layers · 1.2 kg</p>
+          </div>
+          <span class="price-tag">420 Ryō</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Armory Catalog Section -->
+    <section id="armory" class="armory">
+      <div class="armory__header">
+        <div>
+          <p class="eyebrow">Interactive 3D Catalog</p>
+          <h2 class="section-title">Samurai Weapons, Armor &amp; Gear</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter equipment">
+          <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All (8)</button>
+          <button type="button" class="filter-chip" data-filter="blades" aria-pressed="false">Blades (3)</button>
+          <button type="button" class="filter-chip" data-filter="armor" aria-pressed="false">Armor (3)</button>
+          <button type="button" class="filter-chip" data-filter="signals" aria-pressed="false">Signals (2)</button>
+        </div>
+      </div>
+
+      <!-- Responsive CSS Grid — zero overlapping at half-screen or mobile -->
+      <div id="armory-grid" class="armory-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- Item Inspection Modal -->
+  <dialog id="inspect-modal" class="modal" aria-labelledby="inspect-title">
+    <div class="modal__box">
+      <button id="inspect-close" type="button" class="icon-close" aria-label="Close details">&times;</button>
+      <div class="modal__visual">
+        <img id="inspect-img" src="" alt="" />
+      </div>
+      <div class="modal__content">
+        <p id="inspect-category" class="eyebrow"></p>
+        <h2 id="inspect-title" class="modal__title"></h2>
+        <p id="inspect-desc" class="modal__desc"></p>
+        <dl id="inspect-specs" class="specs"></dl>
+        <div class="modal__footer">
+          <div class="modal__price-wrap">
+            <span id="inspect-price" class="price-tag price-tag--lg"></span>
+            <span id="inspect-weight" class="weight-tag"></span>
+          </div>
+          <button id="inspect-add" type="button" class="btn btn--crimson magnetic">Add to Loadout</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Slide-over Samurai Loadout Shopping Cart Drawer -->
+  <div id="cart-backdrop" class="cart-backdrop" hidden></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Samurai Loadout Cart" aria-hidden="true">
+    <div class="cart-drawer__head">
+      <div>
+        <p class="eyebrow">Warrior Kit</p>
+        <h2>Your Loadout</h2>
+      </div>
+      <button id="cart-close" type="button" class="icon-close" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div id="cart-items" class="cart-items"></div>
+
+    <div class="cart-drawer__foot">
+      <div class="cart-summary">
+        <div class="cart-summary__row">
+          <span>Total Carry Weight</span>
+          <strong id="cart-weight">0.0 kg</strong>
+        </div>
+        <div class="cart-summary__row cart-summary__row--total">
+          <span>Total Commission</span>
+          <strong id="cart-total">0 Ryō</strong>
+        </div>
+      </div>
+
+      <div class="cart-actions">
+        <button id="cart-checkout" type="button" class="btn btn--crimson btn--full">Commission Loadout</button>
+        <button id="cart-clear" type="button" class="btn btn--ghost btn--full">Clear Kit</button>
+      </div>
+      <p id="cart-feedback" class="cart-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <!-- Toast notification when adding gear -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (works directly from file://, no build step needed) -->
+  <script src="js/data.js"></script>
+  <script src="js/rain.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

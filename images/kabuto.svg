@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#2e1b14"/>
+      <stop offset="70%" stop-color="#14100d"/>
+      <stop offset="100%" stop-color="#0a0908"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0cc"/>
+      <stop offset="45%" stop-color="#f3d9a4"/>
+      <stop offset="100%" stop-color="#a16c23"/>
+    </linearGradient>
+    <linearGradient id="iron" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3c3430"/>
+      <stop offset="50%" stop-color="#1a1513"/>
+      <stop offset="100%" stop-color="#0d0a09"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <circle cx="300" cy="140" r="95" fill="#f3d9a4" opacity="0.09"/>
+  <ellipse cx="300" cy="306" rx="140" ry="12" fill="#000" opacity="0.6"/>
+  <!-- Shikoro (layered neck guard) -->
+  <g fill="url(#iron)" stroke="#b3202a" stroke-width="2.2">
+    <path d="M180 218 Q300 242 420 218 L434 242 Q300 270 166 242 Z"/>
+    <path d="M168 244 Q300 272 432 244 L448 268 Q300 298 152 268 Z"/>
+    <path d="M156 270 Q300 300 444 270 L458 292 Q300 322 142 292 Z"/>
+  </g>
+  <!-- Hachi (multi-plate helmet dome) -->
+  <path d="M196 218 C196 122 242 88 300 88 C358 88 404 122 404 218 Z" fill="url(#iron)" stroke="url(#gold)" stroke-width="2.2"/>
+  <!-- Plate ridges -->
+  <path d="M300 88 L300 218 M255 98 Q242 155 244 218 M345 98 Q358 155 356 218" fill="none" stroke="#574a42" stroke-width="1.5"/>
+  <!-- Mabizashi (visor) -->
+  <path d="M192 214 Q300 236 408 214 L398 228 Q300 248 202 228 Z" fill="#181210" stroke="url(#gold)" stroke-width="2"/>
+  <!-- Kuwagata (crescent golden horns) -->
+  <path d="M294 176 C260 120 225 78 175 50 C222 100 244 136 276 184 Z" fill="url(#gold)"/>
+  <path d="M306 176 C340 120 375 78 425 50 C378 100 356 136 324 184 Z" fill="url(#gold)"/>
+  <!-- Center Maedate crest -->
+  <circle cx="300" cy="176" r="19" fill="#b3202a" stroke="url(#gold)" stroke-width="3"/>
+  <circle cx="300" cy="176" r="7" fill="url(#gold)"/>
+</svg>

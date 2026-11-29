@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#2b1615"/>
+      <stop offset="70%" stop-color="#130e0d"/>
+      <stop offset="100%" stop-color="#0a0908"/>
+    </radialGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8c929c"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#7a808a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f3d9a4"/>
+      <stop offset="100%" stop-color="#9e6d29"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <circle cx="300" cy="170" r="95" fill="#b3202a" opacity="0.09"/>
+  <ellipse cx="300" cy="272" rx="145" ry="12" fill="#000" opacity="0.55"/>
+  <g transform="translate(300 180) rotate(-8) translate(-300 -180)">
+    <!-- Tanto blade (compact, broad, straight spine, sharp kissaki) -->
+    <path d="M275 162 L442 162 L478 176 L432 186 L275 186 Z" fill="url(#steel)"/>
+    <path d="M282 181 Q330 176 378 180 T462 175" fill="none" stroke="#fff4d6" stroke-width="1.6"/>
+    <!-- Habaki -->
+    <rect x="260" y="161" width="17" height="26" rx="1" fill="url(#gold)"/>
+    <!-- Compact Aikuchi collar -->
+    <rect x="252" y="160" width="9" height="28" rx="2" fill="#211815" stroke="url(#gold)" stroke-width="1.5"/>
+    <!-- Hilt -->
+    <rect x="148" y="162" width="104" height="24" rx="5" fill="#171110" stroke="#473830"/>
+    <g fill="#b3202a" stroke="#f3d9a4" stroke-width="0.6">
+      <polygon points="168,162 180,174 168,186 156,174"/>
+      <polygon points="194,162 206,174 194,186 182,174"/>
+      <polygon points="220,162 232,174 220,186 208,174"/>
+      <polygon points="242,162 251,174 242,186 232,174"/>
+    </g>
+    <!-- Sageo cord loop -->
+    <path d="M148 174 Q115 190 125 220 Q138 242 176 232" fill="none" stroke="#b3202a" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

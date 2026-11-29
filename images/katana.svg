@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <radialGradient id="bg" cx="55%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#2a1914"/>
+      <stop offset="65%" stop-color="#14100e"/>
+      <stop offset="100%" stop-color="#0a0908"/>
+    </radialGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b9099"/>
+      <stop offset="35%" stop-color="#e8e6e1"/>
+      <stop offset="55%" stop-color="#ffffff"/>
+      <stop offset="80%" stop-color="#b4b7bd"/>
+      <stop offset="100%" stop-color="#6c7078"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d9a4"/>
+      <stop offset="50%" stop-color="#c98e3b"/>
+      <stop offset="100%" stop-color="#6e4a19"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <circle cx="430" cy="110" r="78" fill="#f3d9a4" opacity="0.08"/>
+  <circle cx="430" cy="110" r="46" fill="#f3d9a4" opacity="0.12"/>
+  <!-- Shadow -->
+  <ellipse cx="300" cy="285" rx="220" ry="14" fill="#000" opacity="0.55"/>
+  <!-- Katana group tilted dramatically -->
+  <g transform="translate(300 185) rotate(-14) translate(-300 -185)">
+    <!-- Scabbard (Saya) subtly behind -->
+    <path d="M185 208 Q365 204 548 184 L552 197 Q368 219 185 223 Z" fill="#181210" stroke="#b3202a" stroke-width="1.2" opacity="0.85"/>
+    <!-- Blade (Nagasa) with gentle sori curve -->
+    <path d="M192 170 Q370 167 545 142 L568 153 Q375 182 192 184 Z" fill="url(#steel)" filter="url(#glow)"/>
+    <!-- Hamon temper line -->
+    <path d="M202 180 Q235 176 260 179 T320 176 T380 172 T445 165 T510 156 T555 151" fill="none" stroke="#fff6e0" stroke-width="1.6" opacity="0.8"/>
+    <!-- Spine ridge (Shinogi) -->
+    <path d="M196 174 Q372 171 552 147" fill="none" stroke="#5a5e66" stroke-width="1" opacity="0.7"/>
+    <!-- Habaki (brass collar) -->
+    <rect x="184" y="168" width="16" height="17" rx="1" fill="url(#gold)"/>
+    <!-- Tsuba (hand guard) -->
+    <rect x="176" y="150" width="9" height="53" rx="4" fill="#231c18" stroke="url(#gold)" stroke-width="2"/>
+    <!-- Tsuka (hilt) -->
+    <path d="M52 167 L176 168 L176 185 L52 186 Q44 176 52 167 Z" fill="#171211" stroke="#3a2e28" stroke-width="1"/>
+    <!-- Crimson ito diamond wrap -->
+    <g fill="#b3202a" stroke="#f3d9a4" stroke-width="0.6" opacity="0.95">
+      <polygon points="68,168 78,176.5 68,185 58,176.5"/>
+      <polygon points="88,168 98,176.5 88,185 78,176.5"/>
+      <polygon points="108,168 118,176.5 108,185 98,176.5"/>
+      <polygon points="128,168 138,176.5 128,185 118,176.5"/>
+      <polygon points="148,168 158,176.5 148,185 138,176.5"/>
+      <polygon points="166,168 174,176.5 166,185 158,176.5"/>
+    </g>
+    <!-- Kashira pommel -->
+    <rect x="46" y="167" width="10" height="19" rx="3" fill="url(#gold)"/>
+  </g>
+</svg>

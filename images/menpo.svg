@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#2e1514"/>
+      <stop offset="70%" stop-color="#130e0c"/>
+      <stop offset="100%" stop-color="#0a0908"/>
+    </radialGradient>
+    <linearGradient id="mask" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2b221f"/>
+      <stop offset="55%" stop-color="#15100f"/>
+      <stop offset="100%" stop-color="#0c0908"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d9a4"/>
+      <stop offset="100%" stop-color="#a86d24"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <circle cx="300" cy="165" r="95" fill="#b3202a" opacity="0.1"/>
+  <ellipse cx="300" cy="306" rx="115" ry="11" fill="#000" opacity="0.6"/>
+  <!-- Yodarekake (throat guard plates) -->
+  <g fill="#161110" stroke="#b3202a" stroke-width="2">
+    <path d="M224 232 Q300 250 376 232 L386 254 Q300 274 214 254 Z"/>
+    <path d="M216 256 Q300 276 384 256 L392 278 Q300 298 208 278 Z"/>
+  </g>
+  <!-- Main Menpo facial armor -->
+  <path d="M206 112 Q248 134 300 124 Q352 134 394 112 L384 196 Q362 238 300 246 Q238 238 216 196 Z" fill="url(#mask)" stroke="url(#gold)" stroke-width="2.2"/>
+  <!-- Cheekbone contours -->
+  <path d="M222 146 Q254 162 276 154 M378 146 Q346 162 324 154" fill="none" stroke="#5c4b42" stroke-width="2"/>
+  <!-- Nose piece -->
+  <path d="M286 126 L314 126 L320 166 Q300 176 280 166 Z" fill="#1d1614" stroke="url(#gold)" stroke-width="1.5"/>
+  <!-- Fierce grimacing mouth & gold fangs -->
+  <path d="M248 190 Q300 176 352 190 Q342 214 300 218 Q258 214 248 190 Z" fill="#4f0d12" stroke="url(#gold)" stroke-width="1.5"/>
+  <path d="M262 190 L269 205 L276 189 M324 189 L331 205 L338 190" fill="url(#gold)"/>
+  <!-- Mustache ridges -->
+  <path d="M236 184 Q270 172 300 180 Q330 172 364 184" fill="none" stroke="#ece3d3" stroke-width="2.5" opacity="0.65"/>
+</svg>

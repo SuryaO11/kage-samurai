@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#261914"/>
+      <stop offset="70%" stop-color="#130f0d"/>
+      <stop offset="100%" stop-color="#0a0908"/>
+    </radialGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c828c"/>
+      <stop offset="45%" stop-color="#f2f0eb"/>
+      <stop offset="100%" stop-color="#8f949e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d9a4"/>
+      <stop offset="100%" stop-color="#8f6224"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <circle cx="170" cy="115" r="70" fill="#e8a24a" opacity="0.08"/>
+  <ellipse cx="300" cy="278" rx="185" ry="13" fill="#000" opacity="0.55"/>
+  <g transform="translate(300 185) rotate(-10) translate(-300 -185)">
+    <!-- Lacquered Saya -->
+    <path d="M230 212 Q365 210 492 195 L496 208 Q365 224 230 226 Z" fill="#1e1513" stroke="#e8a24a" stroke-width="1"/>
+    <!-- Blade -->
+    <path d="M235 168 Q365 166 490 148 L512 159 Q368 180 235 182 Z" fill="url(#steel)"/>
+    <path d="M242 178 Q310 174 375 171 T495 157" fill="none" stroke="#fff6e0" stroke-width="1.5" opacity="0.75"/>
+    <!-- Habaki & Tsuba -->
+    <rect x="225" y="166" width="15" height="17" fill="url(#gold)"/>
+    <ellipse cx="222" cy="175" rx="6" ry="24" fill="#1e1714" stroke="url(#gold)" stroke-width="2"/>
+    <!-- Tsuka -->
+    <rect x="115" y="166" width="102" height="18" rx="4" fill="#1a1412" stroke="#3c2f28"/>
+    <g fill="#c8552b" stroke="#f3d9a4" stroke-width="0.6">
+      <polygon points="130,166 140,175 130,184 120,175"/>
+      <polygon points="150,166 160,175 150,184 140,175"/>
+      <polygon points="170,166 180,175 170,184 160,175"/>
+      <polygon points="190,166 200,175 190,184 180,175"/>
+      <polygon points="208,166 216,175 208,184 200,175"/>
+    </g>
+    <rect x="108" y="166" width="10" height="18" rx="3" fill="url(#gold)"/>
+  </g>
+</svg>

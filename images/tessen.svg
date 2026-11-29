@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="55%" r="65%">
+      <stop offset="0%" stop-color="#2c1c14"/>
+      <stop offset="70%" stop-color="#14100d"/>
+      <stop offset="100%" stop-color="#0a0908"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ece3d3"/>
+      <stop offset="100%" stop-color="#c2b49d"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d9a4"/>
+      <stop offset="100%" stop-color="#9e6c24"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <ellipse cx="300" cy="295" rx="135" ry="11" fill="#000" opacity="0.55"/>
+  <!-- Open Iron War Fan (Tessen) -->
+  <g transform="translate(300 278)">
+    <!-- Fan paper arc -->
+    <path d="M-190 -115 A220 220 0 0 1 190 -115 L95 -58 A112 112 0 0 0 -95 -58 Z" fill="url(#paper)" stroke="#1b1512" stroke-width="3"/>
+    <!-- Crimson rising sun disc -->
+    <circle cx="0" cy="-145" r="46" fill="#b3202a"/>
+    <!-- Iron ribs radiating from pivot -->
+    <g stroke="#241e1b" stroke-width="3.2" stroke-linecap="round">
+      <line x1="0" y1="0" x2="-190" y2="-115" stroke="url(#gold)" stroke-width="5"/>
+      <line x1="0" y1="0" x2="-142" y2="-165"/>
+      <line x1="0" y1="0" x2="-78" y2="-202"/>
+      <line x1="0" y1="0" x2="0" y2="-216"/>
+      <line x1="0" y1="0" x2="78" y2="-202"/>
+      <line x1="0" y1="0" x2="142" y2="-165"/>
+      <line x1="0" y1="0" x2="190" y2="-115" stroke="url(#gold)" stroke-width="5"/>
+    </g>
+    <!-- Pivot pin -->
+    <circle cx="0" cy="0" r="10" fill="#181210" stroke="url(#gold)" stroke-width="3"/>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#2a1d14"/>
+      <stop offset="70%" stop-color="#14100d"/>
+      <stop offset="100%" stop-color="#0a0908"/>
+    </radialGradient>
+    <linearGradient id="shell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3e6d0"/>
+      <stop offset="50%" stop-color="#c9a57b"/>
+      <stop offset="100%" stop-color="#6e4a2e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d9a4"/>
+      <stop offset="100%" stop-color="#9e6c24"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <circle cx="315" cy="175" r="95" fill="#e8a24a" opacity="0.08"/>
+  <ellipse cx="300" cy="282" rx="165" ry="12" fill="#000" opacity="0.55"/>
+  <g transform="translate(300 180) rotate(-10) translate(-300 -180)">
+    <!-- Brass mouthpiece -->
+    <path d="M118 168 L168 158 L168 194 L118 184 Z" fill="url(#gold)"/>
+    <rect x="110" y="164" width="10" height="24" rx="3" fill="#f3d9a4"/>
+    <!-- Conch spiral body -->
+    <path d="M168 154 C215 112 310 92 396 116 C458 134 486 172 472 210 C456 248 394 262 325 248 C258 234 206 218 168 198 Z" fill="url(#shell)" stroke="#3d281a" stroke-width="2"/>
+    <!-- Shell spiral ridges -->
+    <path d="M210 132 Q245 178 214 214 M262 114 Q306 178 268 234 M325 108 Q376 178 335 248 M392 118 Q434 176 402 242" fill="none" stroke="#5c3b24" stroke-width="3" opacity="0.7"/>
+    <!-- Crimson netted carrying cord & tassels -->
+    <path d="M235 124 L315 244 M310 110 L235 222 M375 116 L310 245" fill="none" stroke="#b3202a" stroke-width="3.2" opacity="0.9"/>
+    <path d="M272 238 Q258 272 246 290 M278 240 Q278 276 286 292" fill="none" stroke="#b3202a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>
