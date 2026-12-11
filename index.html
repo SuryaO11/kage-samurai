@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KAGE Armory — explore samurai blades, armor, attire and accessories in interactive 3D." />
   <title>KAGE — Samurai Armory &amp; Loadout</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,6 +12,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles/main.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b3202a'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23f3d9a4'%3E%E5%BD%B1%3C/text%3E%3C/svg%3E" />
 </head>
 <body data-category="all">
   <!-- Background 3D atmospheric scene -->
@@ -58,7 +60,7 @@
   <!-- Sticky Top Navigation (zero overlap at any screen width) -->
   <header class="topbar">
     <div class="topbar__inner">
-      <a href="#top" class="brand">
+      <a href="#/" class="brand" aria-label="KAGE Armory home">
         <span class="brand__mark" aria-hidden="true">影</span>
         <span>KAGE ARMORY</span>
       </a>
@@ -67,26 +69,34 @@
         <button type="button" class="nav-pill" data-filter="all" aria-pressed="true">All Gear</button>
         <button type="button" class="nav-pill" data-filter="blades" aria-pressed="false">Blades</button>
         <button type="button" class="nav-pill" data-filter="armor" aria-pressed="false">Armor</button>
-        <button type="button" class="nav-pill" data-filter="signals" aria-pressed="false">Signals</button>
+        <button type="button" class="nav-pill" data-filter="attire" aria-pressed="false">Attire</button>
+        <button type="button" class="nav-pill" data-filter="accessories" aria-pressed="false">Accessories</button>
       </nav>
 
-      <button id="cart-toggle" type="button" class="cart-btn" aria-label="Open Warrior Loadout Cart" aria-expanded="false">
-        <span class="cart-btn__label">Loadout</span>
-        <span id="cart-badge" class="cart-btn__badge">0</span>
-      </button>
+      <div class="topbar__actions">
+        <a id="account-link" href="#/login" class="account-link">Sign in</a>
+        <button id="cart-toggle" type="button" class="cart-btn" aria-label="Open Warrior Loadout Cart" aria-controls="cart-drawer" aria-expanded="false">
+          <span class="cart-btn__label">Loadout</span>
+          <span id="cart-badge" class="cart-btn__badge">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
+  <!-- Connectivity banner -->
+  <div id="net-banner" class="net-banner" role="status" hidden>You're offline. Browsing still works; sign-in and checkout need a connection.</div>
+
   <!-- Main Content Flow -->
   <main id="top" class="main-wrap">
+    <div id="home-view">
     <!-- 3D Hero Showcase -->
     <section class="hero">
       <div class="hero__copy">
         <p class="eyebrow">Feudal Japanese Arsenal · Edo &amp; Sengoku Craft</p>
         <h1 class="hero__title">Forge Your Warrior Loadout</h1>
         <p class="hero__lead">
-          Inspect differential-hardened blades, silk-laced armor, and battlefield command gear.
-          Move your cursor to examine each piece in 3D and assemble your samurai kit.
+          Inspect differential-hardened blades, silk-laced armor, clan attire and battlefield gear.
+          Spin the armory ring, turn each piece in 3D, and assemble your samurai kit.
         </p>
         <div class="hero__actions">
           <a href="#armory" class="btn btn--crimson magnetic">Browse Armory</a>
@@ -94,17 +104,26 @@
         </div>
       </div>
 
-      <!-- Featured 3D Interactive Spotlight Card -->
-      <div class="hero__showcase" id="hero-card" data-tilt="14">
+      <!-- Featured 3D Armory Ring (drag, arrow keys or buttons to rotate) -->
+      <div class="hero__showcase ring" id="hero-ring">
         <div class="hero__card-glare"></div>
-        <span class="hero__card-tag">Featured Forge · 01</span>
-        <img src="images/katana.svg" alt="Hand-forged Katana blade" class="hero__card-img" />
+        <span class="hero__card-tag">Featured Forge · <span data-ring-index>01</span></span>
+        <div class="ring__stage" tabindex="0" role="group" aria-roledescription="3D carousel"
+          aria-label="Featured gear. Drag or use the left and right arrow keys to rotate, Enter to inspect.">
+          <div class="ring__spinner"></div>
+          <div class="ring__floor" aria-hidden="true"></div>
+        </div>
         <div class="hero__card-meta">
           <div>
-            <h2>Uchigatana · Tamahagane</h2>
-            <p>32,768 folded layers · 1.2 kg</p>
+            <h2 data-ring-name aria-live="polite">Uchigatana</h2>
+            <p data-ring-sub></p>
           </div>
-          <span class="price-tag">420 Ryō</span>
+          <span class="price-tag" data-ring-price></span>
+        </div>
+        <div class="ring__controls">
+          <button type="button" class="ring__arrow" data-ring-prev aria-label="Previous item">&larr;</button>
+          <button type="button" class="btn btn--ghost btn--sm" data-ring-inspect>Inspect in 3D</button>
+          <button type="button" class="ring__arrow" data-ring-next aria-label="Next item">&rarr;</button>
         </div>
       </div>
     </section>
@@ -116,17 +135,19 @@
           <p class="eyebrow">Interactive 3D Catalog</p>
           <h2 class="section-title">Samurai Weapons, Armor &amp; Gear</h2>
         </div>
-        <div class="filter-bar" role="group" aria-label="Filter equipment">
-          <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All (8)</button>
-          <button type="button" class="filter-chip" data-filter="blades" aria-pressed="false">Blades (3)</button>
-          <button type="button" class="filter-chip" data-filter="armor" aria-pressed="false">Armor (3)</button>
-          <button type="button" class="filter-chip" data-filter="signals" aria-pressed="false">Signals (2)</button>
-        </div>
+        <!-- Chips & counts are generated from the catalog (no more hardcoded counts) -->
+        <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter equipment"></div>
       </div>
+
+      <div id="stock-banner" class="stock-banner" role="alert" hidden></div>
 
       <!-- Responsive CSS Grid — zero overlapping at half-screen or mobile -->
       <div id="armory-grid" class="armory-grid" aria-live="polite"></div>
     </section>
+    </div>
+
+    <!-- Routed pages: sign in, register, checkout, account, orders -->
+    <div id="page-view" class="page-view" hidden></div>
   </main>
 
   <!-- Item Inspection Modal -->
@@ -134,7 +155,23 @@
     <div class="modal__box">
       <button id="inspect-close" type="button" class="icon-close" aria-label="Close details">&times;</button>
       <div class="modal__visual">
-        <img id="inspect-img" src="" alt="" />
+        <!-- 3D display case: drag / arrow keys rotate, pinch / +/- zoom -->
+        <div id="inspect-viewer" class="viewer">
+          <div class="viewer__stage" tabindex="0">
+            <div class="viewer__scene">
+              <div class="viewer__object"></div>
+            </div>
+            <div class="viewer__pedestal" aria-hidden="true"></div>
+          </div>
+          <div class="viewer__toolbar" role="toolbar" aria-label="3D view controls">
+            <button type="button" data-viewer="left" aria-label="Rotate left">&#10226;</button>
+            <button type="button" data-viewer="zoom-out" aria-label="Zoom out">&minus;</button>
+            <button type="button" data-viewer="reset" aria-label="Reset view">Reset</button>
+            <button type="button" data-viewer="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" data-viewer="right" aria-label="Rotate right">&#10227;</button>
+          </div>
+          <p class="viewer__hint">Drag to rotate · Pinch or +/− to zoom</p>
+        </div>
       </div>
       <div class="modal__content">
         <p id="inspect-category" class="eyebrow"></p>
@@ -146,7 +183,17 @@
             <span id="inspect-price" class="price-tag price-tag--lg"></span>
             <span id="inspect-weight" class="weight-tag"></span>
           </div>
-          <button id="inspect-add" type="button" class="btn btn--crimson magnetic">Add to Loadout</button>
+          <p id="inspect-stock" class="stock-line" aria-live="polite"></p>
+          <div class="modal__buy">
+            <div class="qty-group qty-group--lg" role="group" aria-label="Quantity">
+              <button id="inspect-qty-dec" type="button" class="qty-btn" aria-label="Decrease quantity">&minus;</button>
+              <input id="inspect-qty" class="qty-input" type="number" inputmode="numeric" min="1" max="10" step="1" value="1"
+                aria-label="Quantity" aria-describedby="inspect-qty-error" />
+              <button id="inspect-qty-inc" type="button" class="qty-btn" aria-label="Increase quantity">+</button>
+            </div>
+            <button id="inspect-add" type="button" class="btn btn--crimson magnetic">Add to Loadout</button>
+          </div>
+          <p id="inspect-qty-error" class="field__error" role="alert"></p>
         </div>
       </div>
     </div>
@@ -171,14 +218,23 @@
           <span>Total Carry Weight</span>
           <strong id="cart-weight">0.0 kg</strong>
         </div>
+        <div class="cart-summary__row">
+          <span>Subtotal</span>
+          <strong id="cart-subtotal">0 Ryō</strong>
+        </div>
+        <div class="cart-summary__row">
+          <span>Shipping</span>
+          <strong id="cart-shipping">—</strong>
+        </div>
+        <p id="cart-ship-hint" class="cart-ship-hint"></p>
         <div class="cart-summary__row cart-summary__row--total">
-          <span>Total Commission</span>
+          <span>Total</span>
           <strong id="cart-total">0 Ryō</strong>
         </div>
       </div>
 
       <div class="cart-actions">
-        <button id="cart-checkout" type="button" class="btn btn--crimson btn--full">Commission Loadout</button>
+        <button id="cart-checkout" type="button" class="btn btn--crimson btn--full">Checkout</button>
         <button id="cart-clear" type="button" class="btn btn--ghost btn--full">Clear Kit</button>
       </div>
       <p id="cart-feedback" class="cart-feedback" role="status" aria-live="polite"></p>
@@ -188,11 +244,17 @@
   <!-- Toast notification when adding gear -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Scripts (works directly from file://, no build step needed) -->
+  <!-- Scripts (no build step; served by `npm start`, which also provides the API) -->
+  <script src="js/validation.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/rain.js"></script>
   <script src="js/effects.js"></script>
+  <script src="js/showcase3d.js"></script>
   <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/checkout.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

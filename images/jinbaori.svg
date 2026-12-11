@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <radialGradient id="bg" cx="55%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#2a1914"/>
+      <stop offset="65%" stop-color="#14100e"/>
+      <stop offset="100%" stop-color="#0a0908"/>
+    </radialGradient>
+    <linearGradient id="wool" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d23a3f"/>
+      <stop offset="55%" stop-color="#9c1c24"/>
+      <stop offset="100%" stop-color="#4e0b10"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d9a4"/>
+      <stop offset="50%" stop-color="#c98e3b"/>
+      <stop offset="100%" stop-color="#6e4a19"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <circle cx="450" cy="96" r="76" fill="#f3d9a4" opacity="0.08"/>
+  <circle cx="450" cy="96" r="44" fill="#f3d9a4" opacity="0.12"/>
+  <ellipse cx="300" cy="322" rx="180" ry="12" fill="#000" opacity="0.55"/>
+  <!-- Surcoat silhouette (sleeveless, flared, back vent) -->
+  <path d="M232 48 L300 64 L368 48 L392 70 L388 120 L420 304 L312 304 L300 236 L288 304 L180 304 L212 120 L208 70 Z" fill="url(#wool)" stroke="#f3d9a4" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Black collar band -->
+  <path d="M232 48 L300 64 L368 48 L360 62 L300 80 L240 62 Z" fill="#0f0b0a"/>
+  <!-- Gold trim -->
+  <path d="M212 120 L180 304 M388 120 L420 304" stroke="url(#gold)" stroke-width="4"/>
+  <!-- Gold mon: stylised three-comma tomoe -->
+  <circle cx="300" cy="160" r="44" fill="none" stroke="url(#gold)" stroke-width="5"/>
+  <g fill="url(#gold)">
+    <path d="M300 128 a14 14 0 1 1 -1 28 q-10 -12 1 -28z"/>
+    <path d="M276 176 a14 14 0 1 1 26 10 q-16 2 -26 -10z"/>
+    <path d="M322 182 a14 14 0 1 1 -10 -26 q10 12 10 26z"/>
+  </g>
+</svg>

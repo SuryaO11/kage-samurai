@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <radialGradient id="bg" cx="55%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#2a1914"/>
+      <stop offset="65%" stop-color="#14100e"/>
+      <stop offset="100%" stop-color="#0a0908"/>
+    </radialGradient>
+    <linearGradient id="lacquer" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c2420"/>
+      <stop offset="100%" stop-color="#070605"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d9a4"/>
+      <stop offset="50%" stop-color="#c98e3b"/>
+      <stop offset="100%" stop-color="#6e4a19"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <circle cx="160" cy="96" r="72" fill="#f3d9a4" opacity="0.07"/>
+  <circle cx="160" cy="96" r="42" fill="#f3d9a4" opacity="0.11"/>
+  <ellipse cx="300" cy="316" rx="230" ry="13" fill="#000" opacity="0.55"/>
+  <!-- Two curved uprights -->
+  <g fill="url(#lacquer)" stroke="#5a4636" stroke-width="2">
+    <path d="M150 300 Q140 200 168 90 L196 90 Q174 200 190 300 Z"/>
+    <path d="M410 300 Q426 200 404 90 L432 90 Q460 200 450 300 Z"/>
+  </g>
+  <!-- Base -->
+  <rect x="110" y="292" width="380" height="18" rx="3" fill="url(#lacquer)" stroke="#5a4636" stroke-width="2"/>
+  <!-- Gold maki-e pine -->
+  <g fill="none" stroke="url(#gold)" stroke-width="2">
+    <path d="M200 301 Q240 290 270 301 Q300 290 330 301"/>
+    <circle cx="236" cy="296" r="3"/><circle cx="302" cy="296" r="3"/>
+  </g>
+  <!-- Three blades resting horizontally -->
+  <g stroke-linecap="round">
+    <path d="M120 128 Q300 108 480 124" stroke="#0f0b0a" stroke-width="12"/>
+    <path d="M120 128 Q300 108 480 124" stroke="#b3202a" stroke-width="3" stroke-dasharray="6 7"/>
+    <path d="M140 188 Q300 172 460 186" stroke="#0f0b0a" stroke-width="11"/>
+    <path d="M140 188 Q300 172 460 186" stroke="#c98e3b" stroke-width="2" stroke-dasharray="5 7"/>
+    <path d="M190 248 Q300 238 410 246" stroke="#0f0b0a" stroke-width="10"/>
+  </g>
+  <g fill="url(#gold)">
+    <ellipse cx="222" cy="120" rx="4" ry="11"/>
+    <ellipse cx="232" cy="181" rx="4" ry="10"/>
+    <ellipse cx="248" cy="244" rx="3.5" ry="9"/>
+  </g>
+</svg>

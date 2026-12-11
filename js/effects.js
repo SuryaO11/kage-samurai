@@ -62,9 +62,21 @@
         }
       });
 
+      // Stop when the tab is hidden (the loop used to run forever in background tabs).
+      if (document.hidden) {
+        running = false;
+        return;
+      }
       requestAnimationFrame(tick);
     }
 
+    let running = true;
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !running) {
+        running = true;
+        requestAnimationFrame(tick);
+      }
+    });
     requestAnimationFrame(tick);
   }
 

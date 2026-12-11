@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <radialGradient id="bg" cx="55%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#2a1914"/>
+      <stop offset="65%" stop-color="#14100e"/>
+      <stop offset="100%" stop-color="#0a0908"/>
+    </radialGradient>
+    <linearGradient id="indigo" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2d3550"/>
+      <stop offset="100%" stop-color="#12162a"/>
+    </linearGradient>
+    <pattern id="stripe" width="9" height="10" patternUnits="userSpaceOnUse">
+      <rect width="9" height="10" fill="url(#indigo)"/>
+      <rect width="1.4" height="10" fill="#8a93b3" opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <circle cx="160" cy="100" r="70" fill="#f3d9a4" opacity="0.07"/>
+  <circle cx="160" cy="100" r="40" fill="#f3d9a4" opacity="0.11"/>
+  <ellipse cx="300" cy="320" rx="200" ry="12" fill="#000" opacity="0.55"/>
+  <!-- Waistband & himo ties -->
+  <rect x="215" y="52" width="170" height="16" fill="#1a1e33" stroke="#5c6488" stroke-width="1.5"/>
+  <path d="M215 60 Q170 66 140 96 M385 60 Q430 66 460 96" fill="none" stroke="#2d3550" stroke-width="6" stroke-linecap="round"/>
+  <!-- Koshi-ita back plate -->
+  <path d="M265 30 L335 30 L345 52 L255 52 Z" fill="#20253d" stroke="#5c6488" stroke-width="1.5"/>
+  <!-- Divided legs -->
+  <path d="M215 68 L385 68 L430 305 L312 305 L300 170 L288 305 L170 305 Z" fill="url(#stripe)" stroke="#5c6488" stroke-width="2"/>
+  <!-- Pleats -->
+  <g stroke="#0b0d1a" stroke-width="3" opacity="0.75">
+    <path d="M240 70 L205 303"/><path d="M262 70 L246 303"/><path d="M282 70 L276 250"/>
+    <path d="M318 70 L324 250"/><path d="M338 70 L354 303"/><path d="M360 70 L395 303"/>
+  </g>
+  <path d="M170 305 L288 305 M312 305 L430 305" stroke="#8a93b3" stroke-width="2" opacity="0.5"/>
+</svg>

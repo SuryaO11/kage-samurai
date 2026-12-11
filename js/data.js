@@ -1,7 +1,11 @@
-/* Armory Catalog — Single source of truth for weapons, armor, signals, and image paths. */
+/* Armory Catalog — Single source of truth for blades, armor, attire, accessories and image paths.
+ * Also read by the server (server/catalog.js) to seed the product table. `stock` is only the
+ * INITIAL stock: live availability always comes from GET /api/products.
+ */
 window.ARMORY_ITEMS = [
   {
     id: "katana",
+    stock: 12,
     name: "Uchigatana",
     category: "blades",
     categoryLabel: "Primary Blade",
@@ -16,6 +20,7 @@ window.ARMORY_ITEMS = [
   },
   {
     id: "wakizashi",
+    stock: 15,
     name: "Wakizashi",
     category: "blades",
     categoryLabel: "Companion Blade",
@@ -30,6 +35,7 @@ window.ARMORY_ITEMS = [
   },
   {
     id: "tanto",
+    stock: 25,
     name: "Aikuchi Tanto",
     category: "blades",
     categoryLabel: "Dagger / Knife",
@@ -44,6 +50,7 @@ window.ARMORY_ITEMS = [
   },
   {
     id: "oyoroi",
+    stock: 3,
     name: "O-Yoroi Cuirass",
     category: "armor",
     categoryLabel: "Full Body Armor",
@@ -58,6 +65,7 @@ window.ARMORY_ITEMS = [
   },
   {
     id: "kabuto",
+    stock: 8,
     name: "Suji-Bachi Kabuto",
     category: "armor",
     categoryLabel: "War Helmet",
@@ -72,6 +80,7 @@ window.ARMORY_ITEMS = [
   },
   {
     id: "menpo",
+    stock: 2,
     name: "Ressei Menpo",
     category: "armor",
     categoryLabel: "Facial Armor",
@@ -86,8 +95,9 @@ window.ARMORY_ITEMS = [
   },
   {
     id: "tessen",
+    stock: 30,
     name: "Iron Tessen Fan",
-    category: "signals",
+    category: "accessories",
     categoryLabel: "Command & Defense",
     price: 150,
     weightKg: 0.4,
@@ -100,8 +110,9 @@ window.ARMORY_ITEMS = [
   },
   {
     id: "horagai",
+    stock: 0,
     name: "Horagai War Conch",
-    category: "signals",
+    category: "accessories",
     categoryLabel: "Acoustic Signal",
     price: 195,
     weightKg: 0.9,
@@ -111,5 +122,65 @@ window.ARMORY_ITEMS = [
     material: "Natural triton shell, cast brass mouthpiece, woven silk net",
     dimensions: "35 cm length, carries low-frequency notes over 2 km",
     tacticalRole: "Coordinates troop rallies, advances, and retreats through rain and battle noise."
+  },
+  {
+    id: "haori",
+    stock: 20,
+    name: "Kuro Montsuki Haori",
+    category: "attire",
+    categoryLabel: "Formal Jacket",
+    price: 240,
+    weightKg: 0.9,
+    image: "images/haori.svg",
+    shortDesc: "Black silk-crepe haori jacket bearing five white family crests, worn open over the kimono.",
+    era: "Edo Period (1603–1868)",
+    material: "Habutae silk crepe, hand-dyed sumi black, silk himo cords",
+    dimensions: "Hip length, wide sode sleeves, fits chest 90–120 cm",
+    tacticalRole: "Ceremonial and court attire marking a retainer's rank and clan allegiance."
+  },
+  {
+    id: "hakama",
+    stock: 18,
+    name: "Umanori Hakama",
+    category: "attire",
+    categoryLabel: "Pleated Trousers",
+    price: 210,
+    weightKg: 1.1,
+    image: "images/hakama.svg",
+    shortDesc: "Seven-pleat divided hakama in indigo-striped cotton, cut wide for riding and footwork.",
+    era: "Kamakura – Edo Period",
+    material: "Heavy indigo cotton twill, stiffened koshi-ita back plate",
+    dimensions: "Seven pleats (five front, two back), adjustable himo ties",
+    tacticalRole: "Hides footwork from opponents and protects the legs when mounted."
+  },
+  {
+    id: "jinbaori",
+    stock: 6,
+    name: "Jinbaori War Surcoat",
+    category: "attire",
+    categoryLabel: "Battlefield Surcoat",
+    price: 395,
+    weightKg: 1.6,
+    image: "images/jinbaori.svg",
+    shortDesc: "Sleeveless crimson wool surcoat worn over armor, emblazoned with a gold clan mon.",
+    era: "Sengoku Period (1467–1615)",
+    material: "Imported crimson rasha wool, gold-leaf appliqué, silk lining",
+    dimensions: "Knee length, sleeveless, flared back vent for saddle",
+    tacticalRole: "Shields armor from rain and makes commanders recognizable across the field."
+  },
+  {
+    id: "katanakake",
+    stock: 14,
+    name: "Katanakake Blade Stand",
+    category: "accessories",
+    categoryLabel: "Display Stand",
+    price: 120,
+    weightKg: 2.2,
+    image: "images/katanakake.svg",
+    shortDesc: "Three-tier black-lacquered stand cradling the daisho with gilt maki-e pine detail.",
+    era: "Edo Period",
+    material: "Hinoki cypress, urushi lacquer, gold maki-e",
+    dimensions: "45 cm wide, holds three blades horizontally",
+    tacticalRole: "Rests blades edge-up at home, ready to draw with the left hand."
   }
 ];

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <radialGradient id="bg" cx="55%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#2a1914"/>
+      <stop offset="65%" stop-color="#14100e"/>
+      <stop offset="100%" stop-color="#0a0908"/>
+    </radialGradient>
+    <linearGradient id="silk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b2623"/>
+      <stop offset="45%" stop-color="#151211"/>
+      <stop offset="100%" stop-color="#050404"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f3d9a4" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#f3d9a4" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#f3d9a4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <circle cx="440" cy="100" r="74" fill="#f3d9a4" opacity="0.08"/>
+  <circle cx="440" cy="100" r="44" fill="#f3d9a4" opacity="0.12"/>
+  <ellipse cx="300" cy="318" rx="190" ry="12" fill="#000" opacity="0.55"/>
+  <!-- Hanger pole -->
+  <rect x="120" y="58" width="360" height="8" rx="4" fill="#6e4a19"/>
+  <!-- Jacket body with wide sleeves -->
+  <path d="M150 70 L250 64 L300 92 L350 64 L450 70 L470 190 L410 196 L404 300 L196 300 L190 196 L130 190 Z" fill="url(#silk)" stroke="#3a302a" stroke-width="2"/>
+  <!-- Open front & collar -->
+  <path d="M262 66 L300 300 M338 66 L300 300" stroke="#0a0908" stroke-width="4" opacity="0.7"/>
+  <path d="M262 66 L292 230 L300 300 L308 230 L338 66" fill="none" stroke="#c9bfae" stroke-width="5" opacity="0.75"/>
+  <!-- Sleeve seams -->
+  <path d="M196 196 L196 120 M404 196 L404 120" stroke="#3a302a" stroke-width="2"/>
+  <!-- White family crests (mon) -->
+  <g fill="none" stroke="#ece3d3" stroke-width="2.2">
+    <circle cx="225" cy="150" r="13"/><circle cx="375" cy="150" r="13"/>
+    <circle cx="160" cy="120" r="11"/><circle cx="440" cy="120" r="11"/>
+  </g>
+  <g fill="#ece3d3">
+    <path d="M225 140 L229 150 L225 160 L221 150 Z"/><path d="M375 140 L379 150 L375 160 L371 150 Z"/>
+    <path d="M160 112 L163 120 L160 128 L157 120 Z"/><path d="M440 112 L443 120 L440 128 L437 120 Z"/>
+  </g>
+  <!-- Himo cords -->
+  <path d="M282 200 Q300 214 318 200" fill="none" stroke="#e8e2d6" stroke-width="3"/>
+  <circle cx="300" cy="214" r="5" fill="#e8e2d6"/>
+  <rect x="150" y="70" width="320" height="230" fill="url(#sheen)" opacity="0.6"/>
+</svg>
